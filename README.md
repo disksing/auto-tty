@@ -30,6 +30,26 @@ auto-tty 是一个用 Go 写的 TUI 终端协作工具：在同一个 PTY 终端
 go install github.com/disksing/auto-tty/cmd/auto-tty@latest
 ```
 
+### 可执行文件安装到哪里？
+
+`go install` 会把二进制安装到以下位置之一：
+
+- 如果设置了 `GOBIN`：`$GOBIN/auto-tty`
+- 否则：`$(go env GOPATH)/bin/auto-tty`（通常是 `~/go/bin/auto-tty`）
+
+可以用下面的命令确认安装目录以及是否已在 `PATH` 中：
+
+```bash
+go env GOBIN
+go env GOPATH
+which auto-tty
+```
+
+如果 `which auto-tty` 找不到，说明安装目录还没加入 `PATH`。你可以：
+
+- 把 `$(go env GOPATH)/bin`（或你的 `GOBIN`）加到 `PATH`（例如写入 `~/.zshrc` / `~/.bashrc`）；或
+- 手动把二进制拷贝到一个已在 `PATH` 中的目录（例如 `/usr/local/bin`、`/opt/homebrew/bin`）。
+
 ## 快速开始
 
 第一次运行时，如果配置文件不存在，程序会自动创建配置目录并写入模板，然后退出：
