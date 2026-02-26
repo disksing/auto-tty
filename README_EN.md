@@ -30,25 +30,7 @@ Install directly (no repository clone required):
 go install github.com/disksing/auto-tty/cmd/auto-tty@latest
 ```
 
-### Where does the binary go?
-
-`go install` installs the executable to one of these locations:
-
-- If `GOBIN` is set: `$GOBIN/auto-tty`
-- Otherwise: `$(go env GOPATH)/bin/auto-tty` (usually `~/go/bin/auto-tty`)
-
-To check the install directory and whether it is on your `PATH`:
-
-```bash
-go env GOBIN
-go env GOPATH
-which auto-tty
-```
-
-If `which auto-tty` prints nothing, your install directory is not on `PATH`. You can either:
-
-- add `$(go env GOPATH)/bin` (or your `GOBIN`) to `PATH` (e.g. in `~/.zshrc` / `~/.bashrc`), or
-- manually copy the binary to a directory already on `PATH` (e.g. `/usr/local/bin`, `/opt/homebrew/bin`).
+After installation, the executable will be placed in `$GOBIN` (if set) or `~/go/bin` (the default `GOPATH/bin`). Make sure that directory is on your `PATH`, or copy `auto-tty` into any directory already on `PATH` (e.g. `/usr/local/bin`, `/opt/homebrew/bin`).
 
 ## Quick Start
 
